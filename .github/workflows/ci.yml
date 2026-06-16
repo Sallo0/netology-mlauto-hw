@@ -26,9 +26,7 @@ jobs:
         uv pip install --system lightgbm xgboost
         
     - name: Run ETL
-      run: python src/etl.py
+      run: python -m src.etl
       
     - name: Run Tests
-      run: |
-        export PYTHONPATH=$PYTHONPATH:.
-        pytest tests/test_pipeline.py
+      run: python -m pytest tests/test_pipeline.py
